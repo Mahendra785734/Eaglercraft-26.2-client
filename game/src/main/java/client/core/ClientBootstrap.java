@@ -2,6 +2,7 @@ package client.core;
 
 import client.module.ClientModule;
 import client.module.impl.UtilityModules;
+import client.module.impl.RequestedModuleCatalog;
 
 /** Explicit bootstrap. Call once from the client initialization hook. */
 public final class ClientBootstrap {
@@ -17,6 +18,7 @@ public final class ClientBootstrap {
         modules.register(new UtilityModules.CrosshairPlus());
         modules.register(new UtilityModules.Notifications());
         modules.register(new UtilityModules.ArrayListHUD());
+        RequestedModuleCatalog.registerInto(modules);
     }
 
     public ModuleManager getModules() { return modules; }

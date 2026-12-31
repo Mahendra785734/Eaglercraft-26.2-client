@@ -18,11 +18,11 @@ This branch adds a TeaVM-friendly client module foundation under `game/src/main/
 
 The framework intentionally does not call desktop LWJGL APIs. Implement `HudCanvas` using the GUI/render APIs already used by the game workspace, then call:
 
-- `ClientBootstrap#getModules()` during client initialization.
-- `ModuleManager#tick(deltaSeconds)` once per client frame.
-- `ModuleManager#renderHud(canvas, deltaSeconds)` in the HUD render stage.
-- `ModuleManager#onKeyPressed(keyCode)` from the existing key-input path.
-- `ClientBootstrap#onWorldUnload()` when leaving a world.
+- `Minecraft#clientBootstrap` owns the module registry.
+- `Minecraft#tick()` dispatches module ticks.
+- `Gui#extractRenderState(...)` renders enabled HUD modules through `MinecraftHudCanvas` and Eaglercraft's `GuiGraphicsExtractor`.
+- `KeyboardHandler#keyPress(...)` dispatches module keybinds when no screen or overlay is consuming input.
+- `Minecraft#disconnect(...)` disables modules when a world is actually being torn down.
 
 Do not register these callbacks from a worker thread. Use the existing client lifecycle and input hooks.
 

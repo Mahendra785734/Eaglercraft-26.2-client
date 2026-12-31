@@ -324,6 +324,14 @@ if (!fs.existsSync(decoderRoot)) {
 }
 
 let html = read("index.html").toString("utf8");
+
+ // The standalone payloads and workers are embedded by this packager, so the
+ // resulting one-file client is intended to work when opened as file://.
+ html = html.replace(
+   /\s*if\s*\(window\.location\.href\.indexOf\("file:"\)\s*===\s*0\)\s*\{\s*alert\("HTTP please, do not open this file locally, run a local HTTP server and load it via HTTP"\);\s*return;\s*\}/,
+   ""
+ );
+
 const iwaBundleURL = String(process.env.EAGLER_IWA_BUNDLE_URL || "").trim();
 if (iwaBundleURL) {
   let parsedIwaBundleURL;

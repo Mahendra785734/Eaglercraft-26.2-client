@@ -50,6 +50,7 @@ jobs:
           grep -q 'eag-inline-server-wasm-br' NesyX-Client.html
           grep -q 'eag-inline-assets' NesyX-Client.html
           grep -q 'eag-inline-sounds' NesyX-Client.html
+          ! grep -q 'HTTP please, do not open this file locally' NesyX-Client.html
           ls -lh NesyX-Client.html
 
       - name: Upload playable standalone HTML

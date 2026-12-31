@@ -35,6 +35,7 @@ public final class ClickGuiScreen extends Screen {
     private boolean listeningForKey;
     private float scroll;
     private float clock;
+    private boolean categoryTransition;
 
     public ClickGuiScreen(ModuleManager modules) {
         super(Component.literal("Nexus Client"));
@@ -56,6 +57,10 @@ public final class ClickGuiScreen extends Screen {
         clock += dt;
         entrance.update(dt, AnimationUtil.Curve.BACK_OUT);
         categoryEntrance.update(dt, AnimationUtil.Curve.BACK_OUT);
+        if (categoryTransition && !categoryEntrance.isRunning() && categoryEntrance.getValue() <= 0.001f) {
+            categoryEntrance.animateTo(1.0f, 0.22f);
+            categoryTransition = false;
+        }
         for (AnimationUtil.Track track : rowTracks.values()) track.update(dt, AnimationUtil.Curve.OUT_EXPO);
         for (AnimationUtil.Track track : rippleTracks.values()) track.update(dt, AnimationUtil.Curve.OUT_EXPO);
     }
@@ -131,7 +136,7 @@ public final class ClickGuiScreen extends Screen {
             int settingIndex = 0;
             float settingX = listX + 22;
             for (Setting<?> setting : module.getSettings()) {
-                if (setting.getName().equals("Animation")) continue;
+                // Animation is exposed as a normal per-module mode control.
                 if (settingIndex >= 3) break;
                 float controlX = settingX + settingIndex * Math.max(120, (listW - 190) / 3.0f);
                 if (setting instanceof Setting.NumberValue) {
@@ -181,8 +186,7 @@ public final class ClickGuiScreen extends Screen {
         for(int i=0;i<cats.length;i++) {
             float cy=navY+10+i*44;
             if(inside(x,y,navX+8,cy,navW(),35)) {
-                category=cats[i]; scroll=0; categoryEntrance.animateTo(0.0f,0.0f);
-                categoryEntrance.animateTo(1.0f,0.22f); return true;
+                category=cats[i]; scroll=0; categoryEntrance.animateTo(0.0f,0.08f); categoryTransition=true; return true;
             }
         }
         float listX=left+174,listY=navY,listW=pw-188;
@@ -202,7 +206,7 @@ public final class ClickGuiScreen extends Screen {
                 int settingIndex=0;
                 float settingX=listX+22;
                 for(Setting<?> setting:module.getSettings()) {
-                    if(setting.getName().equals("Animation")) continue;
+                    // Include the required Animation mode alongside other settings.
                     if(settingIndex>=3) break;
                     float controlX=settingX+settingIndex*Math.max(120,(listW-190)/3.0f);
                     if(y>=ry+45 && y<=ry+73 && x>=controlX && x<=controlX+106) {
@@ -255,7 +259,7 @@ public final class ClickGuiScreen extends Screen {
             search+=(char)event.codepoint();
             for(ClientModule module:modules.getByCategory(category)) {
                 AnimationUtil.Track track=rowTracks.get(module.getName());
-                if(track!=null && !track.isRunning()) {
+                if(track!=null) {
                     boolean match=module.getName().toLowerCase().contains(search.toLowerCase())
                             ||module.getDescription().toLowerCase().contains(search.toLowerCase());
                     track.animateTo(match?1.0f:0.0f,0.18f);

@@ -13,8 +13,23 @@ public final class AnimationUtil {
         return Math.max(0.0f, Math.min(1.0f, value));
     }
 
+    public static float linear(float t) { return clamp01(t); }
+
     public static float lerp(float from, float to, float amount) {
         return from + (to - from) * clamp01(amount);
+    }
+
+    public static int pulseColor(int firstArgb, int secondArgb, float timeSeconds, float cyclesPerSecond) {
+        float phase = (float)(0.5 - 0.5 * Math.cos(timeSeconds * cyclesPerSecond * Math.PI * 2.0));
+        int a = mixChannel((firstArgb >>> 24) & 255, (secondArgb >>> 24) & 255, phase);
+        int r = mixChannel((firstArgb >>> 16) & 255, (secondArgb >>> 16) & 255, phase);
+        int g = mixChannel((firstArgb >>> 8) & 255, (secondArgb >>> 8) & 255, phase);
+        int b = mixChannel(firstArgb & 255, secondArgb & 255, phase);
+        return (a << 24) | (r << 16) | (g << 8) | b;
+    }
+
+    private static int mixChannel(int from, int to, float t) {
+        return Math.max(0, Math.min(255, Math.round(from + (to - from) * t)));
     }
 
     public static float cubicBezier(float t, float x1, float y1, float x2, float y2) {
@@ -40,6 +55,8 @@ public final class AnimationUtil {
         return 3.0f * inv * inv * p1 + 6.0f * inv * t * (p2 - p1)
                 + 3.0f * t * t * (1.0f - p2);
     }
+
+    public static float cubicBezier(float t) { return cubicBezier(t, 0.22f, 1.0f, 0.36f, 1.0f); }
 
     public static float outExpo(float t) {
         t = clamp01(t);
@@ -95,6 +112,7 @@ public final class AnimationUtil {
             switch (curve) {
                 case OUT_EXPO: eased = outExpo(t); break;
                 case BACK_OUT: eased = backOut(t); break;
+                case SPRING: eased = backOut(t); break;
                 case CUBIC: eased = cubicBezier(t, 0.22f, 1.0f, 0.36f, 1.0f); break;
                 default: eased = t; break;
             }
@@ -110,5 +128,5 @@ public final class AnimationUtil {
         public boolean isRunning() { return running; }
     }
 
-    public enum Curve { LINEAR, CUBIC, OUT_EXPO, BACK_OUT }
+    public enum Curve { LINEAR, CUBIC, OUT_EXPO, BACK_OUT, SPRING }
 }

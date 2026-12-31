@@ -18,13 +18,36 @@ public final class MinecraftHudCanvas implements HudCanvas {
     public void roundedRect(float x, float y, float width, float height, float radius, int argb) {
         int left = Math.round(x);
         int top = Math.round(y);
-        graphics.fill(left, top, left + Math.max(0, Math.round(width)),
-                top + Math.max(0, Math.round(height)), argb);
+        int right = left + Math.max(0, Math.round(width));
+        int bottom = top + Math.max(0, Math.round(height));
+        int r = Math.max(0, Math.min(Math.round(radius), Math.min(right - left, bottom - top) / 2));
+        if (r == 0) {
+            graphics.fill(left, top, right, bottom, argb);
+            return;
+        }
+        graphics.fill(left + r, top, right - r, bottom, argb);
+        for (int row = 0; row < r; row++) {
+            float dy = r - row - 0.5f;
+            int inset = Math.max(0, Math.round(r - (float)Math.sqrt(Math.max(0.0f, r * r - dy * dy))));
+            graphics.fill(left + inset, top + row, right - inset, top + row + 1, argb);
+            graphics.fill(left + inset, bottom - row - 1, right - inset, bottom - row, argb);
+        }
+        graphics.fill(left, top + r, left + r, bottom - r, argb);
+        graphics.fill(right - r, top + r, right, bottom - r, argb);
     }
 
     @Override
     public void text(String value, float x, float y, int argb, float scale) {
-        if (value != null) graphics.text(font, value, Math.round(x), Math.round(y), argb);
+        if (value == null) return;
+        if (scale <= 0.0f || Math.abs(scale - 1.0f) < 0.001f) {
+            graphics.text(font, value, Math.round(x), Math.round(y), argb);
+            return;
+        }
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.pose().scale(scale, scale);
+        graphics.text(font, value, 0, 0, argb);
+        graphics.pose().popMatrix();
     }
 
     @Override

@@ -37,6 +37,13 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
+    protected void init() {
+        for (HudLayout.Element element : layout.getElements()) {
+            layout.move(element.id, element.x, element.y, this.width, this.height);
+        }
+    }
+
+    @Override
     public void tick() {
         clock += 0.05f;
         for (AnimationUtil.Track track : popTracks.values()) track.update(0.05f, AnimationUtil.Curve.BACK_OUT);

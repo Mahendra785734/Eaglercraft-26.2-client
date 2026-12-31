@@ -27,6 +27,7 @@ public final class MovementModuleRegistry {
     private MovementModuleRegistry() {}
     public static void register(ModuleManager manager) {
         manager.register(new ToggleSprint());
+        manager.register(new BridgeAssistantModule());
         manager.register(new ToggleSneak());
         manager.register(new ParkourHelper());
         manager.register(new SafeWalk());

@@ -79,7 +79,7 @@ public final class ClickGuiScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         HudCanvas canvas = new MinecraftHudCanvas(graphics, this.font);
         float open = entrance.getValue();
-        int pw = Math.min(790, this.width - 24), ph = Math.min(540, this.height - 24);
+        int pw = Math.min(680, this.width - 24), ph = Math.min(450, this.height - 24);
         float left = (this.width - pw) * 0.5f, top = (this.height - ph) * 0.5f;
         graphics.pose().pushMatrix();
         graphics.pose().translate(this.width * 0.5f, this.height * 0.5f);
@@ -104,7 +104,7 @@ public final class ClickGuiScreen extends Screen {
         canvas.roundedRect(navX, navY, navW, navH, 10, 0x99101924);
         ClientModule.Category[] cats = ClientModule.Category.values();
         for (int i = 0; i < cats.length; i++) {
-            float y = navY + 10 + i * 44;
+            float y = navY + 8 + i * 38;
             boolean selected = cats[i] == category;
             float stagger = AnimationUtil.backOut(AnimationUtil.clamp01((open - i * 0.075f) / 0.55f));
             float slide = (1.0f - stagger) * 18.0f + (selected ? (1.0f - categoryEntrance.getValue()) * 8.0f : 0.0f);
@@ -127,7 +127,7 @@ public final class ClickGuiScreen extends Screen {
             if (!match && !track.isRunning() && track.getValue() > 0.001f) track.animateTo(0.0f, 0.18f);
             float visible = track.getValue();
             if (visible < 0.015f) continue;
-            float h = 78.0f, y = rowY + (1.0f - visible) * 8.0f;
+            float h = 68.0f, y = rowY + (1.0f - visible) * 6.0f;
             canvas.roundedRect(listX + 10, y, listW - 20, h - 5, 8, (Math.round(visible * 190) << 24) | 0x001D2A38);
             canvas.text(module.getName(), listX + 22, y + 18, TEXT, 1.0f);
             canvas.text(module.getDescription(), listX + 22, y + 34, MUTED, 0.78f);
@@ -184,7 +184,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         float x=(float)event.x(), y=(float)event.y();
-        float pw=Math.min(790,this.width-24), ph=Math.min(540,this.height-24);
+        float pw=Math.min(680,this.width-24), ph=Math.min(450,this.height-24);
         float left=(this.width-pw)*0.5f, top=(this.height-ph)*0.5f;
         if(inside(x,y,left+pw-76,top+16,60,28)) {
             this.minecraft.gui.setScreen(new HudEditorScreen(this.minecraft.clientBootstrap));
@@ -196,7 +196,7 @@ public final class ClickGuiScreen extends Screen {
         float navX=left+14, navY=top+76;
         ClientModule.Category[] cats=ClientModule.Category.values();
         for(int i=0;i<cats.length;i++) {
-            float cy=navY+10+i*44;
+            float cy=navY+8+i*38;
             if(inside(x,y,navX+8,cy,navW(),35)) {
                 category=cats[i]; scroll=0; categoryEntrance.animateTo(0.0f,0.08f); categoryTransition=true; return true;
             }
@@ -209,7 +209,7 @@ public final class ClickGuiScreen extends Screen {
             AnimationUtil.Track track=rowTracks.get(module.getName());
             float visible=track==null?(match?1:0):track.getValue();
             if(visible<0.015f) continue;
-            float h=78*visible, ry=rowY+(1-visible)*8;
+            float h=68*visible, ry=rowY+(1-visible)*6;
             if(inside(x,y,listX+10,ry,listW-20,73)) {
                 float sx=listX+listW-54;
                 if(x>=sx-58 && x<sx-10 && y<ry+31) {
@@ -255,7 +255,7 @@ public final class ClickGuiScreen extends Screen {
                 this.minecraft.clientBootstrap.getConfig().save();
                 return true;
             }
-            rowY+=78*visible;
+            rowY+=68*visible;
         }
         return true;
     }

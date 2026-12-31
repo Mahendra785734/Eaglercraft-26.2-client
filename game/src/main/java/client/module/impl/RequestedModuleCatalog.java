@@ -13,37 +13,37 @@ import client.module.Setting;
 public final class RequestedModuleCatalog {
     private RequestedModuleCatalog() {}
 
-    private static final String[][] COMBAT = {
+    private static final String[] COMBAT = {
         "SprintResetHelper", "ComboCounter", "ReachDisplay", "CPSCounter", "TargetHUD",
         "MaceSmashIndicator", "WindChargeCooldown", "SpearRangeIndicator", "HitColor",
         "CriticalParticles", "ShieldStatus", "TotemCounter", "ArmorHUD", "PotionHUD",
         "CrosshairPlus", "AutoGG", "DuelStats", "DamageNumbers", "SwingAnimation", "PearlCooldown"
     };
-    private static final String[][] MOVEMENT = {
+    private static final String[] MOVEMENT = {
         "ToggleSprint", "ToggleSneak", "ParkourHelper", "SafeWalk", "AutoWalk",
         "ElytraTelemetry", "Speedometer", "JumpCircle", "MotionBlur", "StepAssist",
         "Breadcrumbs", "WaypointNavigator", "CoordinatesHUD", "ChunkBorders", "BiomeDisplay",
         "SlimesChunkFinder", "VelocityIndicator", "FallDistanceHUD", "HorseStats", "BoatTelemetry"
     };
-    private static final String[][] PLAYER = {
+    private static final String[] PLAYER = {
         "AutoRespawn", "AutoTool", "ChestHighlighter", "InventoryHUD", "ItemCounter",
         "NoRotate", "AntiCactus", "Freecam", "Zoom", "NameTags",
         "HealthTags", "ExtraParticles", "SkinLayersToggle", "DeathCoordinates", "AutoText",
         "QuickDrop", "ToolDurabilityWarn", "SaturationHUD", "LightLevelOverlay", "SoundSubtitlesPlus"
     };
-    private static final String[][] MISC = {
+    private static final String[] MISC = {
         "NameProtect", "CustomChat", "ChatFilter", "AutoReply", "ToolTipsPlus",
         "ItemPhysics", "NoHurtCam", "NoFireOverlay", "NoPotionOverlay", "Fullbright",
         "GammaSlider", "FOVChanger", "TimeChanger", "WeatherChanger", "Panic",
         "ServerInfo", "StreamerMode", "FPSBooster", "ClearWater", "LowShield"
     };
-    private static final String[][] CLIENT = {
+    private static final String[] CLIENT = {
         "ClickGUI", "HUDEditor", "ArrayList", "Watermark", "CustomFont",
         "ToggleMessages", "Notifications", "TabGUI", "KeybindManager", "ConfigSystem",
         "ProfileSwitcher", "ClientChat", "MusicPlayer", "ScreenshotPlus", "Waypoints",
         "ThemeManager", "Keystrokes", "ClockHUD", "MemoryHUD", "SessionTimer"
     };
-    private static final String[][] RENDER = {
+    private static final String[] RENDER = {
         "PlayerESP", "ItemESP", "StorageESP", "Tracers", "Chams",
         "Trajectories", "BlockOverlay", "HoleESP", "LightOverlay", "TargetRing",
         "ChinaHat", "WingsCosmetic", "CapeSystem", "CustomSky", "FogChanger",

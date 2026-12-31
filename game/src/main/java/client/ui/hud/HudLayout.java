@@ -72,7 +72,11 @@ public final class HudLayout {
         for (Element element : elements) {
             ClientModule module = modules.get(element.id);
             if (module == null || !module.isEnabled()) continue;
-            float x = element.x, y = element.y, w = element.width, h = element.height;
+            float w = element.width, h = element.height;
+            float x = Math.max(0.0f, Math.min(Math.max(0.0f, canvas.getScreenWidth() - w), element.x));
+            float y = Math.max(0.0f, Math.min(Math.max(0.0f, canvas.getScreenHeight() - h), element.y));
+            element.x = x;
+            element.y = y;
             canvas.roundedRect(x, y, w, h, 7, 0xC9172331);
             canvas.line(x, y, x + w, y, 1.0f, 0xFF76D7F2);
             if ("Watermark".equals(element.id)) {

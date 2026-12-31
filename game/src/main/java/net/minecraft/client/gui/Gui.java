@@ -153,7 +153,7 @@ public class Gui {
       if (shouldRenderLevel) {
          profiler.push("hud");
          this.hud.extractRenderState(graphics, deltaTracker);
-         this.minecraft.clientBootstrap.getModules().renderHud(
+         this.minecraft.clientBootstrap.renderHud(
                new MinecraftHudCanvas(graphics, this.minecraft.font),
                deltaTracker.getRealtimeDeltaTicks() / 20.0F);
          profiler.pop();

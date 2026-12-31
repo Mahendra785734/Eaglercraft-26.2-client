@@ -440,6 +440,7 @@ public class KeyboardHandler {
                this.minecraft.gui.setScreen(new ClickGuiScreen(this.minecraft.clientBootstrap.getModules()));
             } else {
                this.minecraft.clientBootstrap.getModules().onKeyPressed(event.key());
+               this.minecraft.clientBootstrap.getConfig().save();
             }
          }
          if (screen != null) {

@@ -11,7 +11,7 @@ public final class UtilityModules {
     public static final class CoordinatesHUD extends ClientModule {
         private float x, y, z;
         public CoordinatesHUD() {
-            super("Coordinates", "Displays the local player's position.", Category.COMBAT_HUD, 0);
+            super("CoordinatesHUD", "Displays the local player's position.", Category.MOVEMENT, 0);
             addSetting(new Setting.BooleanValue("Show Nether Coordinates", true));
         }
         public void setPosition(float x, float y, float z) { this.x=x; this.y=y; this.z=z; }
@@ -23,7 +23,7 @@ public final class UtilityModules {
 
     public static final class CPSCounter extends ClientModule {
         private int cps;
-        public CPSCounter() { super("CPS Counter", "Displays clicks per second.", Category.COMBAT_HUD, 0); }
+        public CPSCounter() { super("CPSCounter", "Displays clicks per second.", Category.COMBAT_HUD, 0); }
         public void setCps(int cps) { this.cps = Math.max(0, cps); }
         public void onHudRender(HudCanvas canvas, float dt) {
             canvas.roundedRect(8, 42, 82, 25, 6, 0xB8101218);
@@ -62,7 +62,7 @@ public final class UtilityModules {
     }
 
     public static final class CrosshairPlus extends ClientModule {
-        public CrosshairPlus() { super("Crosshair+", "Customizes the local crosshair appearance.", Category.RENDER, 0); addSetting(gap); }
+        public CrosshairPlus() { super("CrosshairPlus", "Customizes the local crosshair appearance.", Category.RENDER, 0); addSetting(gap); }
         public final Setting.NumberValue gap = new Setting.NumberValue("Gap", 3, 0, 12);
     }
 

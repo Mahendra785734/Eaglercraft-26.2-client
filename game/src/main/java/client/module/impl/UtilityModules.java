@@ -53,12 +53,7 @@ public final class UtilityModules {
 
     public static final class Keystrokes extends ClientModule {
         public Keystrokes() { super("Keystrokes", "Displays movement and mouse input.", Category.CLIENT, 0); }
-        public void onHudRender(HudCanvas canvas, float dt) {
-            canvas.roundedRect(8, canvas.getScreenHeight() - 82, 116, 72, 8, 0xB8101218);
-            canvas.text("W", 58, canvas.getScreenHeight() - 65, 0xFFFFFFFF, 1.0f);
-            canvas.text("A       S       D", 34, canvas.getScreenHeight() - 45, 0xFFFFFFFF, 1.0f);
-            canvas.text("LMB       RMB", 28, canvas.getScreenHeight() - 22, 0xFFB7C6D9, 0.9f);
-        }
+        // Rendered by HudLayout so the editor's saved coordinates are respected.
     }
 
     public static final class CrosshairPlus extends ClientModule {

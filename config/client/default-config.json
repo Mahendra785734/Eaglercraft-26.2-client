@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "theme": {
+    "name": "Frost Glass",
+    "background": "#0B1018",
+    "panel": "#B8101218",
+    "border": "#52677F",
+    "accent": "#76D7F2",
+    "text": "#F3F6FF",
+    "muted": "#AAB7C8",
+    "pulse": true
+  },
+  "modules": {
+    "Coordinates": { "enabled": true, "keybind": 0, "animation": "Slide" },
+    "CPS Counter": { "enabled": true, "keybind": 0, "animation": "Fade" },
+    "Speedometer": { "enabled": false, "keybind": 0, "animation": "Slide" },
+    "Zoom": { "enabled": false, "keybind": 0, "animation": "OutExpo" },
+    "Fullbright": { "enabled": false, "keybind": 0, "animation": "Fade" },
+    "Keystrokes": { "enabled": true, "keybind": 0, "animation": "Bounce" },
+    "Crosshair+": { "enabled": false, "keybind": 0, "animation": "Scale" },
+    "Notifications": { "enabled": true, "keybind": 0, "animation": "Slide" },
+    "ArrayList": { "enabled": true, "keybind": 0, "animation": "Slide" }
+  },
+  "hud": {
+    "Coordinates": { "x": 8, "y": 8 },
+    "CPS Counter": { "x": 8, "y": 42 },
+    "Speedometer": { "x": 8, "y": 72 },
+    "Keystrokes": { "x": 8, "y": 0 }
+  }
+}

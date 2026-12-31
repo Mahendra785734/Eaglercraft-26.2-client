@@ -44,3 +44,19 @@ A successful Java compile does not by itself produce the standalone HTML. Use th
 ## Module behavior status
 
 The requested catalog is now present and configurable, but catalog registration is not the same as a finished implementation. Modules that need world, entity, input, inventory, camera, or render data remain inactive until their specific adapters are connected to the existing Eaglercraft code. The initial Coordinates, CPS Counter, Speedometer and Keystrokes HUD classes expose data setters; those setters still need to be fed from the game lifecycle. StepAssist and AutoTool are intended for local/single-player use only. Visual information modules must respect server rules and must not use packet manipulation, hidden server data, or anti-cheat bypasses.
+
+
+## UI framework milestone
+
+The feature branch now includes native Eaglercraft screens and the browser-persistent configuration path:
+
+- `AnimationUtil`: clamped delta time, linear interpolation, cubic Bézier, OutExpo, BackOut overshoot, spring easing/step, and ARGB pulse-color interpolation.
+- `ClickGuiScreen`: native `Screen`, rendered through `MinecraftHudCanvas` and `GuiGraphicsExtractor`; category navigation, animated entry/category transitions, search collapse, module toggles, keybind capture, numeric sliders, boolean settings, and mode cyclers.
+- `HudEditorScreen`: native screen for enabling and dragging ArrayList, Watermark, Notifications, TargetHUD, and Keystrokes; grid/edge/center snapping guides and pop transitions.
+- `HudLayout`: renders enabled HUD widgets at the same saved coordinates edited by the HUD editor.
+- `ClientConfigManager` and `EaglerConfigStorage`: JSON persistence of module enabled state, keybinds, typed settings, and HUD geometry through the Eaglercraft IndexedDB-backed virtual filesystem.
+- Right Shift (key code 344) opens ClickGUI from in-game; Escape or Right Shift closes it. Config saves when UI settings or module keybind toggles change.
+
+### Validation status
+
+The source files were checked against the repository's actual Eaglercraft 26.2 GUI, input, and filesystem APIs, and a delimiter-balance sanity check passed for the new Java files. A Gradle compile has **not** been run: this execution environment has no checkout of the repository, no Gradle executable/wrapper in its working directory, and only JDK 21, while this workspace requires JDK 25. Do not treat this milestone as compile-verified until `./gradlew :game:compileJava --console=plain --no-daemon` runs under JDK 25.

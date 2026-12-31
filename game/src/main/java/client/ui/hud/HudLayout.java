@@ -1,6 +1,9 @@
 package client.ui.hud;
 
 import client.ui.animation.AnimationUtil;
+import client.core.ModuleManager;
+import client.module.ClientModule;
+import client.module.HudCanvas;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -63,6 +66,38 @@ public final class HudLayout {
         }
         e.x = Math.max(0, Math.min(Math.max(0, screenWidth - e.width), nx));
         e.y = Math.max(0, Math.min(Math.max(0, screenHeight - e.height), ny));
+    }
+
+    public void render(HudCanvas canvas, ModuleManager modules) {
+        for (Element element : elements) {
+            ClientModule module = modules.get(element.id);
+            if (module == null || !module.isEnabled()) continue;
+            float x = element.x, y = element.y, w = element.width, h = element.height;
+            canvas.roundedRect(x, y, w, h, 7, 0xC9172331);
+            canvas.line(x, y, x + w, y, 1.0f, 0xFF76D7F2);
+            if ("Watermark".equals(element.id)) {
+                canvas.text("NEXUS  /  EAGLERCRAFT 26.2", x + 9, y + 21, 0xFFF2F7FF, 1.0f);
+            } else if ("Notifications".equals(element.id)) {
+                canvas.text("NOTIFICATIONS", x + 9, y + 19, 0xFF76D7F2, 0.8f);
+                canvas.text("Client interface ready", x + 9, y + 38, 0xFFF2F7FF, 0.9f);
+            } else if ("TargetHUD".equals(element.id)) {
+                canvas.text("TARGET HUD", x + 9, y + 20, 0xFF76D7F2, 0.8f);
+                canvas.text("No target selected", x + 9, y + 43, 0xFFF2F7FF, 0.9f);
+            } else if ("Keystrokes".equals(element.id)) {
+                canvas.text("W", x + 51, y + 19, 0xFFF2F7FF, 1.0f);
+                canvas.text("A    S    D", x + 26, y + 39, 0xFFF2F7FF, 1.0f);
+                canvas.text("LMB      RMB", x + 14, y + 59, 0xFFB7C6D9, 0.75f);
+            } else if ("ArrayList".equals(element.id)) {
+                int line = 0;
+                for (ClientModule active : modules.getModules()) {
+                    if (active.isEnabled() && active != module && line < 3) {
+                        canvas.text(active.getName(), x + 9, y + 17 + line * 15, 0xFFF2F7FF, 0.82f);
+                        line++;
+                    }
+                }
+                if (line == 0) canvas.text("NEXUS", x + 9, y + 22, 0xFFF2F7FF, 0.9f);
+            }
+        }
     }
 
     public void update(float deltaTime) { AnimationUtil.clampDelta(deltaTime); }

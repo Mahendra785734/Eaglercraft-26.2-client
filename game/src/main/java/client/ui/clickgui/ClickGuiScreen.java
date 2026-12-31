@@ -27,6 +27,7 @@ public final class ClickGuiScreen extends Screen {
     private ClientModule.Category category = ClientModule.Category.COMBAT_HUD;
     private final Map<String, AnimationUtil.Track> rowTracks = new HashMap<String, AnimationUtil.Track>();
     private final Map<String, AnimationUtil.Track> rippleTracks = new HashMap<String, AnimationUtil.Track>();
+    private final Map<String, AnimationUtil.Track> sliderTracks = new HashMap<String, AnimationUtil.Track>();
     private final AnimationUtil.Track entrance = new AnimationUtil.Track(0.0f);
     private final AnimationUtil.Track categoryEntrance = new AnimationUtil.Track(1.0f);
     private String search = "";
@@ -48,6 +49,14 @@ public final class ClickGuiScreen extends Screen {
         for (ClientModule module : modules.getModules()) {
             if (!rowTracks.containsKey(module.getName())) rowTracks.put(module.getName(), new AnimationUtil.Track(1.0f));
             if (!rippleTracks.containsKey(module.getName())) rippleTracks.put(module.getName(), new AnimationUtil.Track(0.0f));
+            for (Setting<?> setting : module.getSettings()) {
+                if (setting instanceof Setting.NumberValue) {
+                    Setting.NumberValue number = (Setting.NumberValue)setting;
+                    String key = sliderKey(module, setting);
+                    if (!sliderTracks.containsKey(key)) sliderTracks.put(key, new AnimationUtil.Track(
+                            (number.getValue() - number.getMin()) / Math.max(0.001f, number.getMax() - number.getMin())));
+                }
+            }
         }
     }
 
@@ -63,6 +72,7 @@ public final class ClickGuiScreen extends Screen {
         }
         for (AnimationUtil.Track track : rowTracks.values()) track.update(dt, AnimationUtil.Curve.OUT_EXPO);
         for (AnimationUtil.Track track : rippleTracks.values()) track.update(dt, AnimationUtil.Curve.OUT_EXPO);
+        for (AnimationUtil.Track track : sliderTracks.values()) track.update(dt, AnimationUtil.Curve.OUT_EXPO);
     }
 
     @Override
@@ -96,7 +106,8 @@ public final class ClickGuiScreen extends Screen {
         for (int i = 0; i < cats.length; i++) {
             float y = navY + 10 + i * 44;
             boolean selected = cats[i] == category;
-            float slide = selected ? (1.0f - categoryEntrance.getValue()) * 8.0f : 0.0f;
+            float stagger = AnimationUtil.backOut(AnimationUtil.clamp01((open - i * 0.075f) / 0.55f));
+            float slide = (1.0f - stagger) * 18.0f + (selected ? (1.0f - categoryEntrance.getValue()) * 8.0f : 0.0f);
             canvas.roundedRect(navX + 8 + slide, y, navW - 16, 35, 7, selected ? 0xFF29475B : 0x00101924);
             canvas.text(cats[i].name().replace('_', ' '), navX + 17 + slide, y + 22, selected ? ACCENT : MUTED, 0.9f);
         }
@@ -144,7 +155,8 @@ public final class ClickGuiScreen extends Screen {
                     float bx = controlX, by = y + 57, bw = 88;
                     canvas.text(setting.getName(), bx, y + 49, MUTED, 0.70f);
                     canvas.roundedRect(bx, by, bw, 4, 2, 0xFF3A4A58);
-                    float fraction = (number.getValue() - number.getMin()) / Math.max(0.001f, number.getMax() - number.getMin());
+                    AnimationUtil.Track slider = sliderTracks.get(sliderKey(module, setting));
+                    float fraction = slider == null ? (number.getValue() - number.getMin()) / Math.max(0.001f, number.getMax() - number.getMin()) : slider.getValue();
                     canvas.roundedRect(bx, by, bw * fraction, 4, 2, ACCENT);
                     canvas.roundedRect(bx + bw * fraction - 3, by - 3, 7, 10, 4, TEXT);
                 } else if (setting instanceof Setting.ModeValue) {
@@ -214,6 +226,8 @@ public final class ClickGuiScreen extends Screen {
                             Setting.NumberValue number=(Setting.NumberValue)setting;
                             float t=AnimationUtil.clamp01((x-controlX)/88.0f);
                             number.setValue(number.getMin()+(number.getMax()-number.getMin())*t);
+                            AnimationUtil.Track slider = sliderTracks.get(sliderKey(module, setting));
+                            if (slider != null) slider.animateTo(t, 0.16f);
                         } else if(setting instanceof Setting.ModeValue) {
                             Setting.ModeValue mode=(Setting.ModeValue)setting;
                             String[] choices=mode.getChoices();
@@ -297,6 +311,10 @@ public final class ClickGuiScreen extends Screen {
                 track.animateTo(match ? 1.0f : 0.0f, 0.18f);
             }
         }
+    }
+
+    private static String sliderKey(ClientModule module, Setting<?> setting) {
+        return module.getName() + ":" + setting.getName();
     }
 
     private static float navW() { return 130.0f; }

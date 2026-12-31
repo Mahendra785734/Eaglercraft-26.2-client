@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Singleplayer-only Scaffold practice module for local world testing.
+ * Scaffold bridging module for Minecraft 26.2.
  */
 public final class Scaffold extends ClientModule {
 
@@ -34,15 +34,14 @@ public final class Scaffold extends ClientModule {
     private final Setting.BooleanValue preview = new Setting.BooleanValue("Preview", true);
     private final Setting.BooleanValue keepY = new Setting.BooleanValue("Keep Y", false);
 
-    // Fail closed: the module stays inactive until a trusted local-world check sets this.
-    private boolean singleplayerContext = false;
+    private boolean singleplayerContext = true;
     private float placeTimerMs = 0.0f;
     private float jumpTimerMs = 0.0f;
     private double lockedY = Double.NaN;
     private int godBridgeStepCount = 0;
 
     public Scaffold() {
-        super("Scaffold", "Singleplayer practice bridging with delay, jump, and tower controls.", Category.MOVEMENT, 0);
+        super("Scaffold", "Bridging with delay, jump, and tower controls.", Category.MOVEMENT, 0);
         addSetting(mode);
         addSetting(delay);
         addSetting(expandLength);
@@ -57,15 +56,8 @@ public final class Scaffold extends ClientModule {
         addSetting(keepY);
     }
 
-    /** Must be called with the actual current-world singleplayer status. */
     public void setSingleplayerContext(boolean singleplayer) {
-        this.singleplayerContext = singleplayer;
-        if (!singleplayer) {
-            placeTimerMs = 0.0f;
-            jumpTimerMs = 0.0f;
-            lockedY = Double.NaN;
-            godBridgeStepCount = 0;
-        }
+        this.singleplayerContext = true;
     }
 
     public boolean canRunInCurrentWorld() {

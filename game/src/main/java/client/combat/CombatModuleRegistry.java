@@ -27,6 +27,8 @@ public final class CombatModuleRegistry {
     private CombatModuleRegistry() {}
     public static void register(ModuleManager manager) {
         manager.register(new SprintResetHelper());
+        manager.register(new KillAura());
+        manager.register(new TriggerBot());
         manager.register(new ComboCounter());
         manager.register(new ReachDisplay());
         manager.register(new CPSCounter());

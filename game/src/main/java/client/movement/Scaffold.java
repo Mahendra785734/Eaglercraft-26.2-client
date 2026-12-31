@@ -76,6 +76,7 @@ public final class Scaffold extends ClientModule {
 
         LocalPlayer player = client.player;
         Level level = client.level;
+        boolean jumpPressed = client.options.keyJump.isDown();
         float dtMs = deltaTime > 1.0f ? deltaTime : deltaTime * 1000.0f;
         placeTimerMs += dtMs;
         jumpTimerMs += dtMs;
@@ -87,9 +88,9 @@ public final class Scaffold extends ClientModule {
         }
 
         String activeMode = mode.getValue();
-        handleJumpAndTower(player, activeMode);
+        handleJumpAndTower(player, activeMode, jumpPressed);
 
-        if (safeWalk.getValue() && player.onGround() && !player.input.jumping) {
+        if (safeWalk.getValue() && player.onGround() && !jumpPressed) {
             applyEdgeClamp(level, player);
         }
 
@@ -101,13 +102,13 @@ public final class Scaffold extends ClientModule {
         List<BlockPos> targets = getTargetsForMode(player, activeMode);
         if (targets.isEmpty()) return;
 
-        int previousSlot = player.getInventory().selected;
+        int previousSlot = player.getInventory().getSelectedSlot();
         boolean swapped = false;
 
         for (BlockPos target : targets) {
             if (!level.getBlockState(target).canBeReplaced()) continue;
             if (!swapped && previousSlot != blockSlot) {
-                player.getInventory().selected = blockSlot;
+                player.getInventory().setSelectedSlot(blockSlot);
                 swapped = true;
             }
             if (placeBlock(client, level, player, target)) {
@@ -117,11 +118,11 @@ public final class Scaffold extends ClientModule {
         }
 
         if (swapped && silentSwap.getValue()) {
-            player.getInventory().selected = previousSlot;
+            player.getInventory().setSelectedSlot(previousSlot);
         }
     }
 
-    private void handleJumpAndTower(LocalPlayer player, String activeMode) {
+    private void handleJumpAndTower(LocalPlayer player, String activeMode, boolean jumpPressed) {
         boolean moving = Math.abs(player.getDeltaMovement().x) > 0.05 || Math.abs(player.getDeltaMovement().z) > 0.05;
 
         if (activeMode.equals("GodBridge") && player.onGround() && moving && godBridgeStepCount >= 7) {
@@ -134,7 +135,7 @@ public final class Scaffold extends ClientModule {
             jumpTimerMs = 0.0f;
         }
 
-        if (tower.getValue() && player.input.jumping && !moving) {
+        if (tower.getValue() && jumpPressed && !moving) {
             Vec3 vel = player.getDeltaMovement();
             player.setDeltaMovement(vel.x * 0.3, towerBoost.getValue(), vel.z * 0.3);
         }

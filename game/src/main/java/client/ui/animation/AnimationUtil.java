@@ -63,6 +63,11 @@ public final class AnimationUtil {
         return t >= 1.0f ? 1.0f : 1.0f - (float)Math.pow(2.0, -10.0 * t);
     }
 
+    public static float springEase(float t) {
+        t = clamp01(t);
+        return 1.0f - (float)(Math.exp(-8.0 * t) * (Math.cos(11.0 * t) + (8.0 / 11.0) * Math.sin(11.0 * t)));
+    }
+
     public static float backOut(float t) {
         t = clamp01(t);
         float c1 = 1.70158f;
@@ -112,11 +117,11 @@ public final class AnimationUtil {
             switch (curve) {
                 case OUT_EXPO: eased = outExpo(t); break;
                 case BACK_OUT: eased = backOut(t); break;
-                case SPRING: eased = backOut(t); break;
+                case SPRING: eased = springEase(t); break;
                 case CUBIC: eased = cubicBezier(t, 0.22f, 1.0f, 0.36f, 1.0f); break;
                 default: eased = t; break;
             }
-            value = lerp(start, target, eased);
+            value = start + (target - start) * eased;
             if (t >= 1.0f) {
                 value = target;
                 running = false;

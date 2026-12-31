@@ -13,7 +13,7 @@ public abstract class ClientModule {
     private final List<Setting<?>> settings = new ArrayList<Setting<?>>();
     private final Setting.ModeValue animation =
             new Setting.ModeValue("Animation", "Slide",
-                    new String[] {"None", "Fade", "Slide", "Bounce", "Scale", "OutExpo", "Spring"});
+                    new String[] {"None", "Linear", "CubicBezier", "Fade", "Slide", "Bounce", "BackOut", "Scale", "OutExpo", "Spring"});
     private int keybind;
     private boolean enabled;
 

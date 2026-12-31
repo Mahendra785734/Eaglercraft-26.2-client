@@ -433,6 +433,9 @@ public class KeyboardHandler {
          }
 
          Screen screen = this.minecraft.gui.screen();
+         if (action == 1 && screen == null && this.minecraft.gui.overlay() == null) {
+            this.minecraft.clientBootstrap.getModules().onKeyPressed(event.key());
+         }
          if (screen != null) {
             switch (event.key()) {
                case 258:

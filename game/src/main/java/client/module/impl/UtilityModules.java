@@ -47,7 +47,7 @@ public final class UtilityModules {
     }
 
     public static final class Fullbright extends ClientModule {
-        public Fullbright() { super("Fullbright", "Client-side brightness adjustment.", Category.MISC, 0); }
+        public Fullbright() { super("Fullbright", "Client-side brightness adjustment.", Category.MISC, 0); addSetting(gamma); }
         public final Setting.NumberValue gamma = new Setting.NumberValue("Gamma", 1.0f, 0.0f, 1.0f);
     }
 

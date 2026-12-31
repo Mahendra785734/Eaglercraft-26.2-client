@@ -2544,6 +2544,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       // keepResourcePacks is true for PLAY -> transfer -> next server, which is likewise
       // transient and must retain the pool while stale world render state is cleared.
       boolean hadWorldState = this.level != null || this.player != null || connection != null || this.isLocalServer;
+      if (hadWorldState) this.clientBootstrap.onWorldUnload();
       if (connection != null) {
          this.dropAllTasks();
          connection.close();

@@ -148,7 +148,7 @@ public final class ClickGuiScreen extends Screen {
         float pw = Math.min(760, this.width - 28), ph = Math.min(510, this.height - 28);
         float left = (this.width - pw) * 0.5f, top = (this.height - ph) * 0.5f;
         if (inside(x,y,left+pw-76,top+15,60,28)) {
-            this.minecraft.gui.setScreen(new HudEditorScreen(modules));
+            this.minecraft.gui.setScreen(new HudEditorScreen(this.minecraft.clientBootstrap));
             return true;
         }
         float navX=left+14, navY=top+74;
@@ -203,6 +203,12 @@ public final class ClickGuiScreen extends Screen {
         if (event.key()==259 && !search.isEmpty()) { search=search.substring(0,search.length()-1); return true; }
         if (event.key()==344 || event.key()==256) { onClose(); return true; }
         return true;
+    }
+
+    @Override
+    public void onClose() {
+        this.minecraft.clientBootstrap.getConfig().save();
+        super.onClose();
     }
 
     private static boolean inside(float x,float y,float rx,float ry,float w,float h) {

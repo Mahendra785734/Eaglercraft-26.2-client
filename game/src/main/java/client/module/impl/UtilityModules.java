@@ -43,7 +43,7 @@ public final class UtilityModules {
 
     public static final class Zoom extends ClientModule {
         public final Setting.NumberValue zoomFov = new Setting.NumberValue("Zoom FOV", 25, 5, 70);
-        public Zoom() { super("Zoom", "Smooth client-side camera zoom.", Category.PLAYER, 0); addSetting(zoomFov); }
+        public Zoom() { super("Zoom", "Smooth client-side camera zoom.", Category.PLAYER, 0); addSetting(zoomFov); getAnimationSetting().setValue("OutExpo"); }
     }
 
     public static final class Fullbright extends ClientModule {
@@ -62,7 +62,7 @@ public final class UtilityModules {
     }
 
     public static final class CrosshairPlus extends ClientModule {
-        public CrosshairPlus() { super("Crosshair+", "Customizes the local crosshair appearance.", Category.RENDER, 0); }
+        public CrosshairPlus() { super("Crosshair+", "Customizes the local crosshair appearance.", Category.RENDER, 0); addSetting(gap); }
         public final Setting.NumberValue gap = new Setting.NumberValue("Gap", 3, 0, 12);
     }
 
@@ -71,8 +71,10 @@ public final class UtilityModules {
     }
 
     public static final class ArrayListHUD extends ClientModule {
-        public ArrayListHUD() { super("ArrayList", "Shows enabled client modules with animated rows.", Category.CLIENT, 0); }
+        public ArrayListHUD() { super("ArrayList", "Shows enabled client modules with animated rows.", Category.CLIENT, 0); addSetting(colorMode); addSetting(rowAnimation); }
         public final Setting.ModeValue colorMode = new Setting.ModeValue("Color Mode", "Gradient",
-                new String[] {"Static", "Gradient", "Chroma", "Shimmer"});
+                new String[] {"Static", "Gradient", "Chroma Wave", "Gradient Flow", "Glow", "Shimmer"});
+        public final Setting.ModeValue rowAnimation = new Setting.ModeValue("Row Animation", "Slide",
+                new String[] {"Slide", "Bounce", "Scale"});
     }
 }

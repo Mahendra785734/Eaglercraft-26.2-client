@@ -257,14 +257,7 @@ public final class ClickGuiScreen extends Screen {
         if(listeningForKey) return true;
         if(searchFocused && event.codepoint()>=32 && event.codepoint()<127 && search.length()<32) {
             search+=(char)event.codepoint();
-            for(ClientModule module:modules.getByCategory(category)) {
-                AnimationUtil.Track track=rowTracks.get(module.getName());
-                if(track!=null) {
-                    boolean match=module.getName().toLowerCase().contains(search.toLowerCase())
-                            ||module.getDescription().toLowerCase().contains(search.toLowerCase());
-                    track.animateTo(match?1.0f:0.0f,0.18f);
-                }
-            }
+            refreshSearchTracks();
         }
         return true;
     }
@@ -282,6 +275,7 @@ public final class ClickGuiScreen extends Screen {
         }
         if(searchFocused && event.key()==259 && !search.isEmpty()) {
             search=search.substring(0,search.length()-1);
+            refreshSearchTracks();
             return true;
         }
         if(event.key()==344 || event.key()==256) { onClose(); return true; }
@@ -292,6 +286,17 @@ public final class ClickGuiScreen extends Screen {
     public void onClose() {
         this.minecraft.clientBootstrap.getConfig().save();
         super.onClose();
+    }
+
+    private void refreshSearchTracks() {
+        for (ClientModule module : modules.getByCategory(category)) {
+            AnimationUtil.Track track = rowTracks.get(module.getName());
+            if (track != null) {
+                boolean match = search.isEmpty() || module.getName().toLowerCase().contains(search.toLowerCase())
+                        || module.getDescription().toLowerCase().contains(search.toLowerCase());
+                track.animateTo(match ? 1.0f : 0.0f, 0.18f);
+            }
+        }
     }
 
     private static float navW() { return 130.0f; }

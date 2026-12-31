@@ -11,6 +11,8 @@ This branch adds a TeaVM-friendly client module foundation under `game/src/main/
 - A renderer interface that can be implemented by the Eaglercraft GUI/WebGL 2 pipeline.
 - Initial safe HUD modules: Coordinates, CPS Counter, Speedometer, Zoom, Fullbright, Keystrokes, Crosshair+, Notifications and ArrayList.
 - A starter Frost Glass theme/config layout.
+- All 120 requested module names registered across Combat HUD & Mechanics, Movement & Navigation, Player & Inventory, Misc & Atmosphere, Client & UI, and Render & Visuals. Every catalog entry has a keybind, description, Animation setting, and validated baseline settings; the default JSON includes all 120 entries.
+- Special settings for Zoom (OutExpo), ArrayList (Slide/Bounce/Scale and Chroma Wave/Gradient Flow/Glow/Shimmer), JumpCircle (Ripple/Wave/Star), and SwingAnimation (Smooth/Spin/Exhibition).
 
 ## Integration boundary
 
@@ -37,3 +39,8 @@ Run the workspace's documented Java check:
 ```
 
 A successful Java compile does not by itself produce the standalone HTML. Use the repository's patcher/CLI build path described in `GUIDE.md`, with the official 26.2 input files and the required memory budget.
+
+
+## Module behavior status
+
+The requested catalog is now present and configurable, but catalog registration is not the same as a finished implementation. Modules that need world, entity, input, inventory, camera, or render data remain inactive until their specific adapters are connected to the existing Eaglercraft code. The initial Coordinates, CPS Counter, Speedometer and Keystrokes HUD classes expose data setters; those setters still need to be fed from the game lifecycle. StepAssist and AutoTool are intended for local/single-player use only. Visual information modules must respect server rules and must not use packet manipulation, hidden server data, or anti-cheat bypasses.

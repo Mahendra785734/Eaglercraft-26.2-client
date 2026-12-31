@@ -1,5 +1,7 @@
 package net.minecraft.client;
 
+import client.core.ClientBootstrap;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.UnmodifiableIterator;
 import com.mojang.authlib.GameProfile;
@@ -248,6 +250,7 @@ import org.slf4j.Logger;
 
 public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements WindowEventHandler {
    private static Minecraft instance;
+   public final ClientBootstrap clientBootstrap = new ClientBootstrap();
    private static final Logger LOGGER = LogUtils.getLogger();
    private static final Executor EAGLER_RESOURCE_RELOAD_EXECUTOR =
       net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()
@@ -1962,6 +1965,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       long eaglerTickStarted = eaglerPerfEnabled ? Util.getNanos() : 0L;
       long eaglerPhaseStarted = eaglerTickStarted;
       this.clientTickCount++;
+      this.clientBootstrap.getModules().tick(0.05F);
       if (this.level != null && !this.pause) {
          this.level.tickRateManager().tick();
       }

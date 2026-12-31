@@ -1,6 +1,7 @@
 package client.core;
 
 import client.module.ClientModule;
+import client.module.HudCanvas;
 import client.module.impl.UtilityModules;
 import client.module.impl.RequestedModuleCatalog;
 import client.ui.hud.HudLayout;
@@ -34,6 +35,11 @@ public final class ClientBootstrap {
     public ModuleManager getModules() { return modules; }
     public HudLayout getHudLayout() { return hudLayout; }
     public ClientConfigManager getConfig() { return config; }
+
+    public void renderHud(HudCanvas canvas, float deltaTime) {
+        modules.renderHud(canvas, deltaTime);
+        hudLayout.render(canvas, modules);
+    }
 
     public void onWorldUnload() {
         // Prevent stale module state from leaking between worlds.
